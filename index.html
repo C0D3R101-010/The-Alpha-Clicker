@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>The Alpha Clicker</title>
+        <style>
+            body {
+                background: radial-gradient(circle at center, #f0f0f0, #d0d0d0);
+            }
+            
+            
+            /* Style for #infoT */
+                #infoT {
+                    position: absolute;
+                    margin: 0;
+                    inset: 10px;
+                    font-size: 12px;
+                    font-family: monospace;
+                }
+            /* Style for the square button */
+                #sqr {
+                    width: 150px;
+                    height: 150px;
+                    background-color: #4CAF50;
+                    border-radius: 15px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 24px;
+                    color: white;
+                    cursor: pointer;
+                    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                    transition: scale 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+                    position: absolute;
+                    inset: 50%;
+                    translate: -25% -25%;
+                    animation: rotate 3s ease infinite;
+                }
+            
+                @keyframes rotate {
+                    0% { transform: translate(-25%, -25%) rotate(-5deg); }
+                    50% { transform: translate(-25%, -25%) rotate(5deg); }
+                    100% { transform: translate(-25%, -25%) rotate(-5deg); }
+                }
+            
+                #sqr:hover {
+                    scale: 1.1;
+                    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+                }
+            
+                #sqr:active {
+                    scale: 0.9;
+                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+                    transition-duration: 0.1s;
+                }
+            
+            
+            /* Style for the score display*/
+                #scco {
+                    position: absolute;
+                    top: 30px;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 32px;
+                    color: #6d6d6d;
+                    font-family: 'Lucida Handwriting', cursive;
+                    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+                }
+            
+            /* Style for the upgrade menu */
+                #upgBG {
+                    position: absolute;
+                    margin: 0;
+                    top: 0;
+                    right: 0;
+                    width: calc(200px + (100vh - 545px) + 24px);
+                    height: 100vh;
+                    background-color: rgba(255, 255, 255, 0.95);
+                    border-radius: 15px 0 0 15px;
+                    box-shadow: 0 0 10px 10px rgba(0, 0, 0, 0.2);
+                }
+            
+            /* Style for the upgrades */
+                .upg {
+                    width: 200px;
+                    min-height: 50px;
+                    background-color: #2196F3;
+                    border-radius: 10px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    text-align: center;
+                    color: white;
+                    cursor: pointer;
+                    box-shadow: 2px 2px 5px 3px rgba(0, 0, 0, 0.2);
+                    transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+                    position: absolute;
+                    right: calc((100vh - 545px) / 2);
+                    padding: 0 12px;
+                    font: 100 12px/1.2 Papyrus, Fantasy, cursive;
+                }
+            
+                .upg:hover {
+                    background-color: #1976D2;
+                    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+                }
+            
+                .upg:active {
+                    background-color: #1565C0;
+                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+                    transition-duration: 0.1s;
+                }
+            
+                .upg.used {
+                    background-color: #c5aaaf;
+                    cursor: default;
+                }
+            
+                .upg.locked, .upg.used {
+                    pointer-events: none;
+                    opacity: 0.6;
+                }
+            
+            /* Style for the CPS and CPC display */
+                #valDis {
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    width: 150px;
+                    height: 100px;
+                    padding: 10px;
+                    border-radius: 10px 10px 10px 0;
+                    background: radial-gradient(circle at bottom left, #707070, #b0b0b0);
+                    font: 14px/25px 'Copperplate Gothic Light', Copperplate, 'Brush Script MT', Fantasy, cursive;
+                    text-align: center;
+                    color: #333;
+                    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+                }
+        </style>
+        <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+        <script>
+            ////////// Wait for the DOM to be ready //////////
+            $(() => {
+            
+            ////////// BEGINNING OF JS //////////
+            
+            ////////// Initial score //////////
+                let score = 0;
+                $('#scco').text(score);
+                
+            ////////// Square click event listener //////////
+                $('#sqr').click(() => {
+                    score += cpc;
+                    refreshScore();
+                });
+            
+            ////////// Upgrade names //////////
+                const upgNames = [
+                    'Auto Clicker',
+                    'Double Clicks', 
+                    'Full Decay',
+                    'Trillionaire Cursor',
+                    'Exponential Growth',
+                    'Effect Booster',
+                    'Package 1',
+                    'Package 2',
+                    'Package 3',
+                    'Package 4'
+                ];
+            
+            ////////// Upgrade descriptions //////////
+                const upgDescs = [
+                    'CPS + 1',
+                    'CPC + 1',
+                    'Decay by 1/sec, CPC + 1',
+                    'CPC x 2',
+                    'Score multiplier x 1.1/sec',
+                    'All effects multiplier + 1',
+                    '100 C',
+                    '1K C',
+                    '10K C',
+                    '100K C'
+                ];
+            
+            ////////// Upgrade costs //////////
+                const upgCosts = [
+                    150,
+                    150,
+                    50,
+                    500,
+                    1500,
+                    5000,
+                    1000,
+                    10000,
+                    100000,
+                    1000000
+                ];
+            
+                let cps = 0;
+                let cpc = 1;
+                let decay = 0;
+                let FXM = 1;
+                let pcgsOpened = [];
+                let expGr = 0;
+            
+            ////////// Score and CPS/CPC displays refresh //////////
+                const refreshScore = () => {
+                    $('#scco').text(Math.floor(score * 100) / 100);
+                    if ($('#scco').css('font-size') === '32px') {
+                        $('#scco').css('font-size', '+=5px');
+                        window.setTimeout(() => {
+                            $('#scco').css('font-size', '-=5px');
+                        }, 100);
+                    };
+                };
+                const refreshValDis = () => {
+                    if ($('#cpsDis').text() != cps) {
+                        $('#cpsDis').text(cps);
+                    };
+                    if ($('#cpcDis').text() != cpc) {
+                        $('#cpcDis').text(cpc);
+                    };
+                    if ($('#decDis').text() != decay) {
+                        $('#decDis').text(decay);
+                    };
+                    if ($('#eGDis').text() != expGr) {
+                        $('#eGDis').text(expGr - 1);
+                    };
+                };
+            
+            ////////// Upgrade effects //////////
+                const upgFXs = [
+                    () => { cps += FXM; },
+                    () => { cpc += FXM; },
+                    () => {
+                        cpc += FXM;
+                        decay += FXM;
+                    },
+                    () => { cpc *= 2 * FXM; },
+                    () => { expGr += FXM; },
+                    () => { FXM += 1; },
+                    () => { score += 100 * FXM; },
+                    () => { score += 1000 * FXM; },
+                    () => { score += 10000 * FXM; },
+                    () => { score += 100000 * FXM; }
+                ];
+            
+            ////////// Upgrades setup //////////
+                for (let i = 0; i < 10; i++) {
+                    $('#upgOr')
+                        .clone()
+                        .attr('id', `upg${i}`)
+                        .css('top', `calc((100vh - 545px) / 2 + ${i * 55}px)`)
+                        .addClass(i >= 6 ? 'locked' : '')
+                        .css('background-color', `${i > 5 ? '#b36c21' : ''}`)
+                        .html(`${upgNames[i]}<br>${upgDescs[i]}<br>${i < 6 ? `Cost: ${upgCosts[i]}` : i == 6 ? 'Unlocks at 1K C' : i == 7 ? 'Unlocks at 10K C' : i == 8 ? 'Unlocks at 100K C' : 'Unlocks at 1M C'}`)
+                        .click(function() {
+                            if (score >= upgCosts[i]) {
+                                if (i < 6) {
+                                        score -= upgCosts[i];
+                                        upgFXs[i]();
+                                        refreshScore();
+                                        refreshValDis();
+                                } else {
+                                    if (!pcgsOpened.includes(i) && $(this).css('opacity') != 0.6) {
+                                        upgFXs[i]();
+                                        refreshScore();
+                                        pcgsOpened.push(i);
+                                        $(this).css('background-color', '#c5aaaf').addClass('used');
+                                    };
+                                };
+                            };
+                        })
+                        .appendTo('body');
+                };
+            
+                $('#upgOr').hide();
+            
+            ////////// CPS/Decay/Growth interval //////////
+                window.setInterval(() => {
+                    if (expGr > 0 || cps > 0 || decay > 0) {
+                        score += cps;
+                        score *= 1.1 ** expGr;
+                        score -= decay;
+                        if (score < 0) { score = 0; };
+                        if (cps - decay != 0) { refreshScore(); };
+                    };
+                }, 1000);
+            
+                function pcgLkCh() {
+                    for (i = 6; i < 10; i++) {
+                        if (score >= upgCosts[i] && !pcgsOpened.includes(i)) {
+                            $(`#upg${i}`).css('background-color', '#f39621').removeClass('locked');
+                        };
+                    };
+                    window.requestAnimationFrame(pcgLkCh);
+                };
+                pcgLkCh();
+            
+            ////////// END OF JS //////////
+            });
+        </script>
+    </head>
+    <body>
+        <pre id="infoT">
+<strong>The Alpha Clicker v1.1</strong>
+Verified Publisher: Alpha Games, LLC
+Release Date: May 8, 2026
+&copy; 2026 Alpha Games, LLC. All rights reserved.
+        </pre>
+        <div id="sqr"></div>
+        <div id="scco"></div>
+        <div id="upgBG"><div class="upg" id="upgOr"></div></div>
+        <div id="valDis">
+            CPS: <span id="cpsDis">0</span><br>
+            CPC: <span id="cpcDis">1</span><br>
+            Decay: <span id="decDis">0</span>/sec<br>
+            Growth: <span id="eGDis">0</span>x/sec
+        </div>
+    </body>
+</html>
